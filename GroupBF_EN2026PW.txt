@@ -1,0 +1,22 @@
+Dados de cobertura liquénica (%) em troncos de árvores a 1 m de altura no Parque Florestal de Monsanto, incluindo tipo de folha, espécie hospedeira, perímetro do tronco, distância ao trilho e cobertura por orientação cardeal (registada e corrigida para troncos com perímetro inferior a 80 cm).
+Que fatores influenciam a cobertura liquénica nas árvores do Parque Florestal de Monsanto?
+Catarina Machado (63540), Daniel Baptista (63478), Laura Moleiro (63539)
+Parque Florestal de Monsanto, Lisboa, Portugal
+29/10/2026, 03/11/20026, 22/11/2026
+Observação, Tipo_folha, Taxa, Perimetro_tronco (cm), Distância_trilho (cm), Sul_resgistado (%), Este_resgistado (%), Norte_registado (%), Oeste_registado (%), Sul_real (%), Este_real (%), Norte_real (%), Oeste_real (%), Cobertuta_total_real (%)
+Observação: identificador numérico único de cada árvore amostrada (1 a 100).
+Tipo_folha: fenologia foliar da árvore hospedeira (Caduca ou Persistente).
+Taxa: espécie da árvore hospedeira (Freixo, Lódão-Bastardo, Pinheiro ou Sobreiro).
+Perimetro_tronco (cm): perímetro do tronco medido a 1 m de altura, em centímetros.
+Distância_trilho (cm): distância perpendicular da árvore ao trilho ou caminho mais próximo, em centímetros.
+Sul_resgistado (%): percentagem de cobertura liquénica medida em campo no quadrado orientado a Sul a 1 m de altura.
+Este_resgistado (%): percentagem de cobertura liquénica medida em campo no quadrado orientado a Este a 1 m de altura.
+Norte_registado (%): percentagem de cobertura liquénica medida em campo no quadrado orientado a Norte a 1 m de altura.
+Oeste_registado (%): percentagem de cobertura liquénica medida em campo no quadrado orientado a Oeste a 1 m de altura.
+Sul_real (%): percentagem de cobertura liquénica na face Sul ajustada para troncos com perímetro inferior a 80 cm.
+Este_real (%): percentagem de cobertura liquénica na face Este ajustada para troncos com perímetro inferior a 80 cm.
+Norte_real (%): percentagem de cobertura liquénica na face Norte ajustada para troncos com perímetro inferior a 80 cm.
+Oeste_real (%): percentagem de cobertura liquénica na face Oeste ajustada para troncos com perímetro inferior a 80 cm.
+Cobertuta_total_real (%): percentagem média de cobertura liquénica total real do tronco a 1 m de altura (média das quatro exposições ajustadas).
+100
+Sem valores omissos; desenho equilibrado com 25 indivíduos por espécie (50 de folha caduca e 50 de folha persistente). A correção das exposições foi aplicada em árvores com perímetro inferior a 80 cm para evitar sobreposição dos quadrados de 20 cm.

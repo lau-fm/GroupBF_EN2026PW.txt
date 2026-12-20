@@ -1,0 +1,291 @@
+---
+title: 'Practical work: formulate an ecological question and collect the data to answer it'
+subtitle: "Que fatores influenciam a cobertura liquénica nas árvores do Parque Florestal de Monsanto? "
+author: "Group BF: Catarina Machado, Daniel Baptista and Laura Moleiro"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+toc: true
+number-sections: true
+colorlinks: true
+format:
+  html: 
+    code-fold: true
+    html-math-method: katex
+    self-contained: true
+  pdf: 
+    geometry: 
+      - top=30mm
+      - left=20mm
+  docx: default
+editor: visual
+csl: mee.csl
+bibliography: ENrefs.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction (3/20)
+
+Inicialmente, este trabalho foi concebido para estudar fungos macroscópicos no Parque Florestal de Monsanto. Contudo, nas prospeções preliminares verificou-se uma reduzida abundância de corpos frutíferos. Em contrapartida a comunidade liquénica era bastante abundante e encontrava-se amplamente distribuída pela área de estudo**.** Deste modo o tema deste trabalho foi reformulado passando a estudar a cobertura liquénica das árvores do parque Florestal do Monsanto. 
+
+Os líquenes são organismos simbióticos amplamente distribuídos nos ecossistemas terrestres, frequentemente utilizados como bioindicadores das condições ambientais [@Abas2021]. A sua abundância e distribuição podem variar em função de fatores como a humidade, a exposição solar e as características do substrato. No caso dos líquenes epífitos, a espécie da árvore e as propriedades físicas e químicas da casca, nomeadamente a rugosidade, a acidez e a capacidade de retenção de água, podem influenciar a sua sua abundância e distribuição. [@Ellis2021].
+
+Assim, este trabalho teve como objetivo avaliar quais os fatores que influenciam a cobertura liquénica observada nas árvores do Parque Florestal do Monsanto. Para isso as variáveis escolhidas foram: espécie hospedeira, o tipo de folha (caduca ou persistente), a orientação cardinal, o perímetro do tronco e a distância ao trilho mais próximo.  
+
+Com base na literatura, previu-se que a cobertura liquénica variasse entre espécies hospedeiras devido às diferenças nas características da casca. Esperava-se também uma maior cobertura nas faces Norte e Oeste, potencialmente associada a condições de menor exposição solar e maior humidade. Por fim, previa-se que árvores com maior perímetro apresentassem maior cobertura liquénica, devido à maior disponibilidade de superfície e ao maior tempo potencial de colonização.
+
+## Some tips
+
+These papers here might provide help and guidance for your task.
+
+- @Baillie2022 - how to start looking at the data
+
+- @Popovic2024 - overarching principles for reliable statistical ecology
+
+- @Zuur2009 - how to explore data before proper analysis
+
+- @Zuur2016 - how to report results from a regression analysis
+
+- @Broman2017 - how to organize data for further analysis
+
+## The question (1/20)
+
+Que fatores influenciam a cobertura liquénica nas árvores do Parque Florestal de Monsanto?
+
+## The data (1/20)
+
+*Provide the file names you handed in*
+
+- the data .xlsx: Registo liquens final
+- the metadata .txt: GroupBF_EN2026PW
+- this report compiled as a .pdf (preferred): GroupBF_EN2026PW
+
+The data and all the files, including all the code, used for this project should be hosted in a github repository. This should be created under any user (if one of you has an account,m use it, if not, one of you must create one) and then in a repository named `Group*_EN2026PW.txt` where the "\*" is replaced by your moodle based group name.
+
+Variáveis:
+
+- Y response (continuous): `Cobertura_total_real` - percentagem média de tronco coberto por líquenes epífitos.
+
+- X1 explanatory (binary): `Tipo_folha` - fenologia foliar da árvore hospedeira (`Caduca`, `Persistente`).
+
+- X2 explanatory (categorical): `Taxa` - espécie da árvore hospedeira (`Freixo`, `Lódão-Bastardo`, `Pinheiro`, `Sobreiro` .
+
+- X3 explanatory (continuous): `Perimetro_tronco(cm)` - perímetro do tronco a 1 m de altura.
+
+- X4 explanatory (continuous): `Distância_trilho(cm)` - distância perpendicular da árvore ao trilho ou caminho mais próximo (cm).
+
+- X5 explanatory (categorical): `Sul_real(%)`, `Este_real(%)`, `Norte_real(%)`, `Oeste_real(%)`- percentagem de cobertura liquénica (%) ajustada em cada uma das quatro exposições cardeais do tronco.
+
+# Methods (3/20)
+
+A área de estudo escolhida foi o Parque Florestal de Monsanto, Lisboa. Primeiramente, procurou-se selecionar espécies arbóreas com características ecológicas distintas, nomeadamente o tipo de folha (caduca ou persistente) e diferentes propriedades da casca, como a textura e a acidez, apontadas na literatura [@Bates1992, @Spier2010]. Deste modo, selecionaram-se quatro espécies: freixo (Fraxinus sp.) e lódão-bastardo (Celtis australis), caducifólias, e pinheiro (Pinus sp.) e sobreiro (Quercus suber), persistentes. Em campo a identificação da espécie analisada foi feita com o auxílio do iNaturalist. 
+
+A amostragem decorreu em trilhos selecionados pela presença conhecida dos grupos estudados. A partir do início de cada trilho, sinais sonoros emitidos em intervalos aleatórios determinaram os pontos de paragem. Em cada ponto, estabeleceu-se um transecto perpendicular ao trilho, com 20 m de comprimento (10 m para cada lado) e uma faixa de amostragem de 5 m para cada lado do transecto. Amostraram-se todos os indivíduos elegíveis dentro destes limites, repetindo o procedimento até obter 25 árvores por grupo (n = 100). Registaram-se o grupo taxonómico, o tipo de folha, o perímetro do tronco a 1 m de altura e a distância ao trilho mais próximo, ambos em centímetros. 
+
+A cobertura liquénica foi estimada utilizando uma grelha de 20 × 20 cm, subdividida em 100 quadrículas de 2 × 2 cm (anexo), aplicada sucessivamente a 1 m de altura nas quatro orientações cardeais (Norte, Sul, Este e Oeste) para considerar possíveis diferenças microclimáticas como a exposição à radiação e humidade. Em cada orientação, contabilizaram-se as quadrículas com presença de líquenes para estimar a percentagem de cobertura. A variável Cobertura_real foi calculada a partir da média das quatro estimativas. Para árvores com perímetro inferior a 80 cm, aplicaram-se fatores de ajuste devido à sobreposição das áreas amostradas, multiplicando por: 0.500, 0.625, 0,750 e 0.875 por cada medida do perímetro (40–49 cm), (50–59 cm), (60–69 cm) e (70–79 cm), respetivamente. 
+
+## Read the data in (1/20)
+
+```{r}
+library(readxl)
+Dados <- read_excel("Registo liquens final.xlsx")
+```
+
+# Exploratory Data Analysis (4/20)
+
+```{r}
+str(Dados)
+```
+
+```{r}
+summary(Dados)
+```
+
+```{r}
+CVT <- Dados$`Cobertuta_total_real (%)`
+TF  <- trimws(Dados$Tipo_folha)
+TA  <- trimws(Dados$Taxa)
+P   <- Dados$`Perimetro_tronco (cm)`
+D   <- Dados$`Distância_trilho (cm)`
+S   <- Dados$`Sul_real (%)`
+E   <- Dados$`Este_real (%)`
+N   <- Dados$`Norte_real (%)`
+O   <- Dados$`Oeste_real (%)`
+```
+
+```{r}
+hist(CVT,
+     main = "Cobertura vegetal total a 1 metro",
+     xlab = "Cobertura vegetal total a 1 metro de altura",
+     ylab = "Frequência",
+     col = "forestgreen",
+     xlim = c(0,100))
+```
+
+```{r}
+shapiro.test(CVT)
+
+qqnorm(CVT,
+       main = "QQ-plot da cobertura liquénica real",
+       xlab = "Quantis teóricos normais",
+       ylab = "Quantis amostrais (%)")
+qqline(CVT, col = "red", lwd = 2)
+```
+
+Usamos um teste de shapiro, para verificarmos se os nossos dados apresentam uma distribuição normal. 
+
+O teste de shapiro dá um P-value de 1.19e-05, como este valor é menor que 0.05, rejeitamos a hipótese nula, ou seja, não seguem uma distribuição normal, justificando o uso de testes não paramétricos nas análises seguintes.
+
+```{r}
+boxplot(CVT ~  TF,
+        main = "Cobertura vegetal total a 1 metro de altura pelo tipo de folha",
+        ylab = "Cobertura vegetal total a 1 metro de altura",
+        xlab = "Tipos de folha",
+        border = "black",
+        col = c("chocolate4","darkgreen"),
+        ylim = c(0,100),
+        cex.main = 1,
+        cex.lab = 0.8)
+```
+
+```{r}
+wilcox.test(CVT ~ TF)
+```
+
+Usamos um teste de Wilcoxon, uma vez que é um teste não paramétrico usado para descobrir diferenças entre dois grupos independentes (Caduca ou Persistente) em relação a uma variável (Cobertura vegetal total a 1 metro de altura).  
+
+O teste de Wilcoxon dá um P-value de 0.4565, como este valor é maior que 0.05, então não podemos rejeitar a hipótese nula, ou seja, não há evidência estatística que a cobertura vegetal total a um metro de altura difira consoante o tipo de folha.
+
+```{r}
+boxplot(CVT ~ TA,
+        main = "Cobertura vegetal total a 1 metro por espécie",
+        xlab = "Espécies",
+        ylab = "Cobertura vegetal total a 1 metro de altura",
+        col = c("chocolate4","burlywood3","darkgreen","darkolivegreen3"),
+        border = "black",
+        ylim = c(0,100),
+        cex.main = 1,
+        cex.lab = 0.8)
+```
+
+```{r}
+library(FSA)
+kruskal.test(CVT~TA)
+dunnTest(CVT~TA, method = "holm")
+```
+
+Usamos um teste de Kruskal-Wallis, uma vez que é um teste não paramétrico usado para descobrir diferenças entre três ou mais grupos independentes (Freixo, Lódão-Bastardo, Pinheiro, Sobreiro) em relação a uma variável (Cobertura vegetal total a 1 metro de altura). 
+
+O teste de Kruskal-Wallis dá um P-value de 2.104e-9, como este valor é muito menor que 0.05, então podemos rejeitar a hipótese nula, ou seja, há evidência estatística de que a cobertura vegetal total a um metro de altura vária consoante a espécie de árvore. 
+
+Depois usamos um teste de Dunn (ajuste de Holm) que revelou diferenças significativas entre Lódão-Bastardo e Freixo, Lódão-Bastardo e Pinheiro, Sobreiro e Freixo e Sobreiro e Pinheiro.
+
+```{r}
+boxplot(data.frame(Sul = S, Este = E, Norte = N, Oeste = O),
+        main = "Comparação por ponto cartial",
+        ylab = "Cobertura vegetal",
+        col = c("#D9534F", "#2E8B57", "#4682B4", "#F0AD4E"),
+        border = "black",
+        las = 1)
+```
+
+```{r}
+friedman.test(cbind(Sul = S, Este = E, Norte = N, Oeste = O))
+```
+
+Usamos um teste de Friedman, uma vez que é um teste não paramétrico usado para dados que são emparelhados em que temos três ou mais grupos para comparar (Sul, Este, Norte, Oeste). 
+
+O teste de Friedman dá um P-value de 0.2939, como este valor é maior que 0.05, então não podemos rejeitar a hipótese nula, ou seja, não há evidência estatística de diferença na cobertura vegetal total a um metro de altura entre as quatro orientações. 
+
+```{r}
+plot(P, CVT,
+     main = "Cobertura vegetal total a 1 metro de altura pelo perímetro",
+     xlab = "Perímetro (cm)",
+     ylab = "Cobertura vegetal total a 1 metro de altura",
+     xlim = c(40,300),
+     ylim = c(0,100),
+     cex.main = 1,
+     cex.lab = 0.75,
+     pch = 19,
+     cex = 0.75,
+     col = "black")
+abline(lm(CVT ~ P), col = "black", lwd = 3)
+```
+
+```{r}
+cor.test(CVT, P, method="spearman")
+
+```
+
+Usamos um teste de correlação de Spearman uma vez que é um teste não paramétrico que mede a força e a direção de uma relação monótona entre duas variáveis numéricas (Cobertura vegetal total a 1 metro de altura e Perímetro). 
+
+O teste de correlação de Spearman dá um P-value de 0.5932, como este valor é maior que 0.05, então não podemos rejeitar a hipótese nula, ou seja, não há evidência estatística de correlação entre a cobertura vegetal total a um metro e o perímetro.
+
+```{r}
+plot(D, CVT,
+     main = "Cobertura vegetal total a 1 metro de altura pela distância ao caminho mais próximo",
+     xlab = "Distância ao caminho mais próximo (cm)",
+     ylab = "Cobertura vegetal total a 1 metro de altura",
+     xlim = c(0,1000),
+     ylim = c(0,100),
+     cex.main = 0.75,
+     cex.lab = 0.75,
+     pch = 19,
+     cex = 0.75,
+     col = "black")
+abline(lm(CVT ~ D), col = "black", lwd = 3)
+```
+
+```{r}
+cor.test(CVT, D, method="spearman")
+```
+
+Usamos um teste de correlação de Spearman uma vez que é um teste não paramétrico que mede a força e a direção de uma relação monótona entre duas variáveis numéricas (Cobertura vegetal total a 1 metro de altura e o Perímetro). 
+
+O teste de correlação de Spearman dá um P-value de 0.546, como este valor é maior que 0.05, então não podemos rejeitar a hipótese nula, ou seja, não há evidência estatística de correlação entre a cobertura vegetal total a um metro e a distância ao caminho mais próximo.
+
+```{r}
+#Para fazer o Modelo Linear Geralizado (GLM) decidimos usar a espécie da árvore, o perímetro do tronco e a distância ao caminho mais proximo, uma vez que a espécie da árvore e o tipo de folha apresentam colinearidade perfeita, e uma vez que vimos anteriormente que a espécie da árvore apresenta uma maior signifficancia estatística em relação ao tipo de folha.
+
+glm <- glm(CVT ~ TA + P + D,
+                data = Dados,
+                family = Gamma(link = "log"))
+
+summary(glm)
+par(mfrow = c(2, 2))
+plot(glm)
+par(mfrow = c(1, 1))
+```
+
+No GLM Gamma (ligação log), a espécie da árvore apresenta um efeito significativo na cobertura vegetal total a um metro de altura, com valores superiores no Lódão-Bastardo e Sobreiro em relação à categoria de referência (Freixo), sendo que o Pinheiro, Perímetro e Distância ao caminho mais próximo não são significativos. 
+
+# Discussion (4/20)
+
+Os padrões observados na análise de dados evidenciaram diferenças estatisticamente significativas na cobertura liquénica entre as diferentes espécies arbóreas. (Kruskal-Wallis, p \< 0,05). Por sua vez o teste de Dunn revelou diferenças significativas entre o lódão-bastardo e o freixo e o pinheiro, bem como entre o sobreiro e estas duas espécies. Estas diferenças poderão estar relacionadas com propriedades físicas e químicas da casca, nomeadamente a rugosidade, o pH e a capacidade de retenção de água, que podem condicionar o estabelecimento dos líquenes epífitos [@Ellis2021, @GonzalezMontelongo2022].
+
+Relativamente às restantes variáveis, não foram encontradas diferenças estatisticamente significativas associadas ao tipo de folha ou à orientação cardinal, nem correlações significativas com o perímetro do tronco ou a distância ao trilho mais próximo. Estes resultados não confirmaram as hipóteses iniciais relativas a estas variáveis, mas também não excluem a possibilidade de existirem associações ecológicas. A influência de condições microclimáticas, como a humidade e a exposição solar, poderá contribuir para a variabilidade observada, uma vez que estas condições podem afetar a distribuição dos líquenes epífitos [@Ellis2021]. 
+
+A interpretação dos resultados deve considerar algumas limitações metodológicas. As espécies arbóreas foram amostradas em diferentes áreas do Parque Florestal de Monsanto, pelo que as diferenças observadas poderão refletir tanto características das espécies hospedeiras como condições ambientais específicas dos locais. Além disso, a cobertura liquénica foi estimada através da presença de líquenes nas quadrículas da grelha, independentemente da proporção da área efetivamente ocupada, podendo sobrestimar a cobertura superficial. A aplicação de fatores de correção dependentes do perímetro do tronco constitui uma limitação adicional, uma vez que a sua adequação não era a melhor para todos os casos, podendo afetar a comparabilidade das estimativas.
+
+## Answering the question (1/20)
+
+Recorrendo aos resultados obtidos foi possível responder parcialmente à pergunta de investigação. Identificou-se associação estatisticamente significativa entre a espécie arbórea hospedeira e a cobertura liquénica observada particularmente nas comparações entre o lódão-bastardo e o freixo e o pinheiro, bem como entre o sobreiro e estas duas espécies. Em contrapartida, não foram encontradas associações estatisticamente significativas para as restantes variáveis. 
+
+Estes resultados são compatíveis com estudos que destacam a importância das características das árvores hospedeiras na distribuição dos líquenes epífitos. [@GonzalezMontelongo2022], por exemplo, identificaram relações entre as comunidades   liquénicas e propriedades da casca, como o pH e a textura. Contudo, importa salientar que estes autores analisaram sobretudo a composição das comunidades, enquanto o presente estudo avaliou a cobertura liquénica. No entanto, tendo em conta que as espécies foram amostradas em diferentes áreas do parque, não é possível distinguir completamente a influência das características das árvores da influência das condições ambientais locais. Assim, os resultados permitem identificar padrões de associação, mas não determinar os fatores responsáveis pelas diferenças observadas. 
+
+## If repeating the work (1/20)
+
+Caso o trabalho fosse repetido, um dos aspetos a melhorar seria claramente o desenho amostral. Garantir que todas as espécies são amostradas na mesma localização ou em alternativa o mesmo número de indivíduos de cada espécie por local amostrado no caso de se querer entender com mais pormenor o efeito de diferentes condições ambientais como a humidade e exposição solar seria uma melhoria fundamental. Seria também relevante medir diretamente as propriedades da casca em cada indivíduo nomeadamente o pH, a rugosidade e a capacidade de retenção de água, permitindo fundamentar as nossas conclusões em dados concretos e não apenas em informação teórica. 
+
+Outro aspeto a melhorar seria o método utilizado para determinar a % de cobertura liquénica. O uso de um software especializado em detrimento de uma estimativa visual realizada no terreno seria muito mais eficaz e permitiria uma estimativa mais exata e realista que melhor refletisse. Por fim a utilização apenas de árvores com um perímetro superior a 80 cm ou o   aperfeiçoamento do   procedimento de correção da cobertura liquénica em árvores com perímetro inferior a 80 cm, de modo a minimizar possíveis enviesamentos associados à sobreposição das áreas amostradas. 
+
+Estas alterações permitiriam compreender melhor quais os fatores efetivamente associados à colonização por líquenes e investigar se os padrões observados se mantêm em diferentes locais e condições ambientais.
+
+# Data collection
+
+![](Data colletion.png)
+
+![](images/grelha.png)
+
+# References (1/20)
